@@ -1,0 +1,69 @@
+{% extends "portal/base.html" %}
+{% block title %}INTELLIHIRE - Smart Job Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Digital Recruitment and Smart Career Management</p>
+    <h1>INTELLIHIRE</h1>
+    <p class="hero-text">A modern job portal that connects job seekers, employers, HR managers, and administrators through one secure recruitment platform.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{% url 'job_list' %}">Search Jobs</a>
+      <a class="btn secondary" href="{% url 'register' %}">Register Now</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="live-card">
+      <span class="status-dot"></span>
+      <strong>Smart Hiring Pipeline</strong>
+      <p>Apply, shortlist, schedule interviews, and track approvals in real time.</p>
+    </div>
+    <div class="metric-grid">
+      <div><strong>{{ stats.jobs }}</strong><span>Open Jobs</span></div>
+      <div><strong>{{ stats.companies }}</strong><span>Companies</span></div>
+      <div><strong>{{ stats.applications }}</strong><span>Applications</span></div>
+      <div><strong>{{ stats.seekers }}</strong><span>Candidates</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section split">
+  <div>
+    <p class="eyebrow">Aim and Objective</p>
+    <h2>Recruitment made centralized, secure, and faster.</h2>
+  </div>
+  <p>The platform reduces manual recruitment work by helping candidates search and apply online while employers manage job postings, approvals, communication, and interviews from a single dashboard.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Featured Opportunities</p>
+      <h2>Explore active jobs</h2>
+    </div>
+    <a class="btn ghost" href="{% url 'job_list' %}">View All Jobs</a>
+  </div>
+  <div class="job-grid">
+    {% for job in jobs %}
+      <article class="job-card">
+        <span class="tag">{{ job.category }}</span>
+        <h3>{{ job.title }}</h3>
+        <p>{{ job.company.name|default:"Verified Employer" }} • {{ job.location }}</p>
+        <div class="job-meta"><span>{{ job.job_type }}</span><span>{{ job.qualification }}</span></div>
+        <a class="btn primary small" href="{{ job.get_absolute_url }}">Apply</a>
+      </article>
+    {% empty %}
+      <article class="empty-state">No jobs yet. Register as an employer and post the first vacancy.</article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Project Report Format</p>
+      <h2>Professional feature table</h2>
+    </div>
+  </div>
+  {% include "portal/partials/feature_table.html" %}
+</section>
+{% endblock %}

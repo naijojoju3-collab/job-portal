@@ -1,0 +1,23 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+<section class="section detail-layout">
+  <article class="detail-main">
+    <span class="tag">{{ job.category }}</span>
+    <h1>{{ job.title }}</h1>
+    <p class="muted">{{ job.company.name|default:"Verified Employer" }} • {{ job.location }} • {{ job.job_type }}</p>
+    <h3>Job Description</h3><p>{{ job.description|linebreaks }}</p>
+    <h3>Requirements</h3><p>{{ job.requirements|linebreaks }}</p>
+  </article>
+  <aside class="side-panel">
+    <h3>Opportunity Details</h3>
+    <p><strong>Qualification:</strong> {{ job.qualification }}</p>
+    <p><strong>Salary:</strong> {{ job.salary|default:"Disclosed during process" }}</p>
+    {% if already_applied %}
+      <button class="btn secondary full" disabled>Already Applied</button>
+    {% else %}
+      <a class="btn primary full" href="{% url 'apply_job' job.pk %}">Apply Online</a>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

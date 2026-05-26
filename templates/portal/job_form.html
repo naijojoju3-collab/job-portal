@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form class="form-card large" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">Employer Job Management</p>
+    <h1>{{ title }}</h1>
+    {{ form.as_p }}
+    <button class="btn primary full">Save Job</button>
+  </form>
+</section>
+{% endblock %}

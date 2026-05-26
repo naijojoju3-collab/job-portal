@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+{% block title %}Job Seeker Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div><p class="eyebrow">Job Seeker Dashboard</p><h1>Welcome, {{ user.first_name|default:user.username }}</h1></div>
+  <div class="dash-actions"><a class="btn secondary" href="{% url 'profile' %}">Edit Profile</a><a class="btn primary" href="{% url 'job_list' %}">Find Jobs</a></div>
+</section>
+<section class="section dashboard-grid">
+  <div class="panel wide">
+    <h2>Application Tracking</h2>
+    {% for app in applications %}
+      <div class="list-row"><div><strong>{{ app.job.title }}</strong><span>{{ app.job.company.name|default:"Employer" }}</span></div><span class="status">{{ app.status }}</span></div>
+    {% empty %}<p class="muted">No applications yet. Start by applying for a job.</p>{% endfor %}
+  </div>
+  <div class="panel">
+    <h2>Profile Summary</h2>
+    <p><strong>Qualification:</strong> {{ profile.qualification|default:"Add qualification" }}</p>
+    <p><strong>Location:</strong> {{ profile.location|default:"Add location" }}</p>
+    {% if profile.resume %}<a class="btn ghost full" href="{% url 'download_resume' profile.pk %}">Download Resume</a>{% else %}<a class="btn secondary full" href="{% url 'profile' %}">Upload Resume</a>{% endif %}
+  </div>
+  <div class="panel wide">
+    <h2>Recommended Jobs</h2>
+    {% for job in recommended %}
+      <div class="list-row"><div><strong>{{ job.title }}</strong><span>{{ job.location }} • {{ job.qualification }}</span></div><a class="btn primary small" href="{{ job.get_absolute_url }}">Apply</a></div>
+    {% empty %}<p class="muted">No recommendations available yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

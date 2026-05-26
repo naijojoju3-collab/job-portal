@@ -1,0 +1,14 @@
+{% extends "portal/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form class="form-card large" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p class="eyebrow">Profile Management</p>
+    <h1>Edit profile and resume</h1>
+    {{ form.as_p }}
+    <button class="btn primary full">Save Profile</button>
+    {% if profile.resume %}<a class="btn ghost full" href="{% url 'download_resume' profile.pk %}">Download Current Resume</a>{% endif %}
+  </form>
+</section>
+{% endblock %}

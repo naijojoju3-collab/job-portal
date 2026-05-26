@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="page-hero compact"><p class="eyebrow">Notification System</p><h1>Application updates and approvals</h1></section>
+<section class="section panel">
+  {% for note in notifications %}
+    <div class="list-row"><div><strong>{{ note.title }}</strong><span>{{ note.message }}</span></div><span>{{ note.created_at|date:"M d, Y" }}</span></div>
+  {% empty %}<p class="muted">No notifications yet.</p>{% endfor %}
+</section>
+{% endblock %}

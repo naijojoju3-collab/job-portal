@@ -1,0 +1,14 @@
+{% extends "portal/base.html" %}
+{% block title %}Apply for {{ job.title }}{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form class="form-card large" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">Online Application</p>
+    <h1>Apply for {{ job.title }}</h1>
+    <p class="muted">{{ job.company.name|default:"Employer" }} • {{ job.location }}</p>
+    {{ form.as_p }}
+    <button class="btn primary full">Submit Application</button>
+  </form>
+</section>
+{% endblock %}

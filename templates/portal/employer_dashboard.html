@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div><p class="eyebrow">Recruitment Manager Dashboard</p><h1>Manage hiring, jobs, and candidates</h1></div>
+  <div class="dash-actions"><a class="btn secondary" href="{% url 'company_profile' %}">Company Profile</a><a class="btn primary" href="{% url 'job_create' %}">Post Job</a></div>
+</section>
+<section class="section dashboard-grid">
+  <div class="panel wide">
+    <h2>Posted Jobs</h2>
+    {% for job in jobs %}
+      <div class="list-row"><div><strong>{{ job.title }}</strong><span>{{ job.application_count }} applications • {{ job.location }}</span></div><a class="btn ghost small" href="{% url 'job_edit' job.pk %}">Edit</a></div>
+    {% empty %}<p class="muted">No posted jobs yet.</p>{% endfor %}
+  </div>
+  <div class="panel wide">
+    <h2>Candidate Applications</h2>
+    {% for app in applications %}
+      <div class="application-row">
+        <div><strong>{{ app.candidate.get_full_name|default:app.candidate.username }}</strong><span>{{ app.job.title }} • {{ app.status }}</span></div>
+        <div class="row-actions">
+          {% if app.candidate.userprofile.resume %}<a class="btn ghost small" href="{% url 'download_resume' app.candidate.userprofile.pk %}">Resume</a>{% endif %}
+          <a class="btn secondary small" href="{% url 'schedule_interview' app.pk %}">Interview</a>
+          <a class="btn primary small" href="{% url 'update_application_status' app.pk 'Approved' %}">Approve</a>
+          <a class="btn danger small" href="{% url 'update_application_status' app.pk 'Rejected' %}">Reject</a>
+        </div>
+      </div>
+    {% empty %}<p class="muted">No applications received yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

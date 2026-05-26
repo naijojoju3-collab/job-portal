@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}
+{% block title %}Company Profile{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form class="form-card large" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">Company Profile Management</p>
+    <h1>Update company details</h1>
+    {{ form.as_p }}
+    <button class="btn primary full">Save Company</button>
+  </form>
+</section>
+{% endblock %}

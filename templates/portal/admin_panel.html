@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div><p class="eyebrow">Admin Monitoring and Data Management</p><h1>System control panel</h1></div>
+</section>
+<section class="section metric-grid admin-metrics">
+  <div><strong>{{ stats.users }}</strong><span>Users</span></div><div><strong>{{ stats.jobs }}</strong><span>Jobs</span></div><div><strong>{{ stats.pending }}</strong><span>Pending Jobs</span></div><div><strong>{{ stats.applications }}</strong><span>Applications</span></div>
+</section>
+<section class="section dashboard-grid">
+  <div class="panel wide">
+    <h2>Job Approvals</h2>
+    {% for job in jobs %}
+      <div class="list-row"><div><strong>{{ job.title }}</strong><span>{{ job.employer.username }} • {% if job.approved %}Approved{% else %}Pending{% endif %}</span></div><a class="btn secondary small" href="{% url 'toggle_job_approval' job.pk %}">Toggle Approval</a></div>
+    {% endfor %}
+  </div>
+  <div class="panel wide">
+    <h2>Recent Applications</h2>
+    {% for app in applications %}<div class="list-row"><div><strong>{{ app.candidate.username }}</strong><span>{{ app.job.title }}</span></div><span class="status">{{ app.status }}</span></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

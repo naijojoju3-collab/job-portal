@@ -1,0 +1,14 @@
+{% extends "portal/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <form class="form-card" method="post">
+    {% csrf_token %}
+    <p class="eyebrow">Create Account</p>
+    <h1>Register for IntelliHire</h1>
+    {{ form.as_p }}
+    <button class="btn primary full">Create Account</button>
+    <p class="form-note">Already registered? <a href="{% url 'login' %}">Login here</a></p>
+  </form>
+</section>
+{% endblock %}
